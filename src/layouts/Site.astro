@@ -1,0 +1,49 @@
+---
+import "../styles/site.css";
+
+const { title, description, intro = false } = Astro.props;
+const name = "Kpect’s Story";
+const pageTitle = title ? `${title} · ${name}` : name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    {intro && <script is:inline>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        try {
+          if (!sessionStorage.getItem("kpect-intro")) {
+            sessionStorage.setItem("kpect-intro", "seen");
+            document.documentElement.classList.add("play-intro");
+          }
+        } catch {
+          document.documentElement.classList.add("play-intro");
+        }
+      }
+    </script>}
+  </head>
+  <body>
+    {intro && <div class="intro" lang="en" aria-hidden="true"><span>Welcome to the Divine Realm</span></div>}
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header frame">
+      <a class="wordmark" href="/" lang="en">{name}</a>
+      <nav aria-label="主导航">
+        <a href="/#posts" aria-current={pathname.startsWith("/posts/") ? "location" : undefined}>文章</a>
+        <a href="/about/" aria-current={pathname === "/about/" ? "page" : undefined}>关于</a>
+      </nav>
+    </header>
+    <main id="main" class="frame"><slot /></main>
+    <footer class="site-footer frame">
+      <span lang="en">{name}</span>
+      <a href="https://github.com/Kpect10086">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

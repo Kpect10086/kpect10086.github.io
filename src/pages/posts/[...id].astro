@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from "astro:content";
+import Site from "../../layouts/Site.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, category } = post.data;
+const date = post.data.date.toISOString().slice(0, 10);
+---
+
+<Site title={title} description={description}>
+  <article class="reading">
+    <a class="back-link" href="/#posts">← 全部文章</a>
+    <p class="article-meta"><time datetime={date}>{date}</time><span>{category}</span></p>
+    <h1>{title}</h1>
+    <div class="prose"><Content /></div>
+  </article>
+</Site>

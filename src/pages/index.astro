@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import Site from "../layouts/Site.astro";
+
+const posts = (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Site description="Kpect 的个人博客，收录技术笔记、项目记录与随笔。" intro>
+  <section class="masthead">
+    <div class="masthead-copy">
+      <p class="eyebrow">个人博客</p>
+      <h1 lang="en">Kpect’s <em>Story</em></h1>
+      <p class="lede">技术笔记、项目记录与随笔。</p>
+    </div>
+    <a class="index-link" href="#posts">阅读文章 <span aria-hidden="true">↓</span></a>
+  </section>
+  <section id="posts" class="archive" aria-labelledby="archive-title">
+    <h2 id="archive-title">文章</h2>
+    <ul class="post-list">
+      {posts.map(({ id, data }) => {
+        const date = data.date.toISOString().slice(0, 10);
+        return (
+          <li>
+            <a class="post-row" href={`/posts/${id}/`}>
+              <time datetime={date}>{date}</time>
+              <div>
+                <span class="post-category">{data.category}</span>
+                <h3>{data.title}</h3>
+                <p>{data.description}</p>
+              </div>
+              <span class="post-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</Site>
