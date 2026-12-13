@@ -22,6 +22,32 @@ const current = tabs.find(({ href }) => href !== "/" && Astro.url.pathname.start
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="preload" href="/fonts/anton.ttf" as="font" type="font/ttf" crossorigin />
+    <script is:inline>
+      // pagereveal runs before painting, including when restoring a cached page.
+      window.addEventListener("pagereveal", () => {
+        const activation = window.navigation?.activation;
+        const from = activation?.from;
+        const root = document.documentElement;
+        root.removeAttribute("data-back");
+        if (!from?.url || activation.navigationType === "reload") return;
+
+        if (activation.navigationType === "traverse" && from.index >= 0) {
+          root.toggleAttribute("data-back", activation.entry.index < from.index);
+          return;
+        }
+
+        // Compare sections first, then distinguish a post from its parent list.
+        const tabs = [...document.querySelectorAll("nav a")];
+        const section = path => tabs.findIndex(({ pathname }) =>
+          path === pathname || (pathname !== "/" && path.startsWith(pathname))
+        );
+        const previous = new URL(from.url).pathname;
+        const before = section(previous);
+        const after = section(location.pathname);
+        const toParent = before === after && previous !== location.pathname && previous.startsWith(location.pathname);
+        root.toggleAttribute("data-back", after < before || toParent);
+      });
+    </script>
     {intro && <script is:inline>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         try {

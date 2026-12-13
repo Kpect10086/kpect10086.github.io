@@ -169,6 +169,15 @@ nav a[aria-current] { background: var(--ink); color: white; padding-left: 2rem; 
   background: repeating-linear-gradient(-53deg, var(--ink) 0 7px, transparent 7px 13px);
 }
 .sleeve::after { bottom: 0; }
+.sleeve::before { top: 0; }
+.record::after {
+  content: "";
+  position: absolute;
+  inset: 35%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--ink) 0 1deg, transparent 1deg 6deg);
+  mask-image: radial-gradient(closest-side, transparent 94%, black 95%);
+}
 .record {
   position: absolute;
   top: 5%;
@@ -242,7 +251,14 @@ nav a[aria-current] { background: var(--ink); color: white; padding-left: 2rem; 
   border-bottom: 1px solid var(--line);
 }
 time { font: 1rem/1.4 "Cascadia Mono", Consolas, monospace; color: var(--quiet); }
-.summary h3 { font-size: 1.55rem; line-height: 1.35; }
+.summary { min-width: 0; overflow-wrap: anywhere; }
+.summary h3 {
+  display: inline;
+  font-size: 1.55rem;
+  line-height: 1.35;
+  background: linear-gradient(var(--acid), var(--acid)) left 92% / 0 35% no-repeat;
+}
+.post-row:is(:hover,:focus-visible) h3 { background-size: 100% 35%; }
 .summary p { margin-top: .32rem; color: var(--quiet); }
 .category { font-size: .8rem; font-weight: 600; padding: .2rem .8rem; border: 1px solid #bbbcb8; border-radius: 1rem; }
 .go { display: grid; place-items: center; border-radius: 50%; width: 2.8rem; height: 2.8rem; background: var(--ink); color: white; }
@@ -254,7 +270,18 @@ time { font: 1rem/1.4 "Cascadia Mono", Consolas, monospace; color: var(--quiet);
 .archive .section-head { margin-bottom: 2.5rem; }
 .archive h1, .reading h1 { font-size: clamp(2.3rem, 5.5vw, 4rem); overflow-wrap: anywhere; }
 .reading { max-width: 46rem; }
-.back-link { width: fit-content; margin-bottom: 2.6rem; }
+.back-link { position: relative; isolation: isolate; width: fit-content; margin-bottom: 2.6rem; }
+.back-link::before {
+  content: "";
+  position: absolute;
+  inset: -.4rem -.8rem;
+  z-index: -1;
+  background: var(--acid);
+  border-radius: 2rem;
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.back-link:is(:hover,:focus-visible)::before { transform: scaleX(1); }
 .back-link .arrow { transform: rotate(180deg); }
 .back-link:hover .arrow { transform: translateX(-.3rem) rotate(180deg); }
 .article-meta { gap: 1rem; margin-bottom: 1.15rem; }
@@ -319,6 +346,13 @@ time { font: 1rem/1.4 "Cascadia Mono", Consolas, monospace; color: var(--quiet);
 @view-transition { navigation: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
+  nav a, .mark, .spark, .summary h3, .back-link::before {
+    transition: transform .24s var(--snap), background-color .18s, background-size .3s var(--snap);
+  }
+  nav a:active { transform: scale(.93); }
+  .wordmark:is(:hover,:focus-visible) .mark { transform: skewX(-9deg) rotate(-9deg) scale(1.08); }
+  .action:is(:hover,:focus-visible) .arrow { transform: translateX(.25em); }
+  .art:hover .spark { transform: rotate(53deg) scale(1.1); }
   .arrow, .go, .summary { transition: transform .25s var(--snap), background .2s, color .2s; }
   .site-header { view-transition-name: toolbar; }
   .cursor { view-transition-name: cursor; }
@@ -329,10 +363,32 @@ time { font: 1rem/1.4 "Cascadia Mono", Consolas, monospace; color: var(--quiet);
   ::view-transition-group(root) { background: var(--acid); }
   ::view-transition-old(root) { animation: sweep-out .37s cubic-bezier(.65,0,.2,1) both; }
   ::view-transition-new(root) { animation: sweep-in .37s .026s cubic-bezier(.65,0,.2,1) both; }
+  /* Swapping the masks preserves the gap between the departing and incoming pages. */
+  :root[data-back]::view-transition-old(root) { animation-name: sweep-in; animation-direction: reverse; }
+  :root[data-back]::view-transition-new(root) { animation-name: sweep-out; animation-direction: reverse; }
+  :root[data-back] { --enter-x: -2.25rem; }
   .reading h1, .archive .section-head, .cover h1 { animation: settle .46s var(--snap) both; }
   .prose, .post-list, .art { animation: settle .48s .12s var(--snap) both; }
   .label { transition: transform .6s var(--snap); }
   .art:hover .label { transform: rotate(24deg); }
+  @supports (animation-timeline: scroll()) {
+    body:has(article.reading) .site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -2px;
+      height: 3px;
+      background: var(--acid);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation-name: reading-progress;
+      animation-timing-function: linear;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes reading-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
@@ -347,7 +403,7 @@ time { font: 1rem/1.4 "Cascadia Mono", Consolas, monospace; color: var(--quiet);
   to { clip-path: polygon(-20% 0, 120% 0, 100% 100%, -20% 100%); }
 }
 @keyframes settle {
-  from { opacity: 0; translate: 2.25rem .4rem; }
+  from { opacity: 0; translate: var(--enter-x, 2.25rem) .4rem; }
   to { opacity: 1; translate: 0; }
 }
 @layer opening {
