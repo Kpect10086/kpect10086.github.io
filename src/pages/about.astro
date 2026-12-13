@@ -4,17 +4,62 @@ import Site from "../layouts/Site.astro";
 const topics = "抹茶，AI，研究和赛博朋克";
 ---
 
-<Site title="关于" description={topics} minimal>
-  <h1 class="frame interests">{topics}</h1>
+<Site title="关于" description={topics}>
+  <div class="frame about">
+    <h1>抹茶，<span lang="en">AI</span>，研究<br />和<em>赛博朋克</em></h1>
+    <div class="art" aria-hidden="true">
+      <div class="record"><div class="label"><span>K</span></div></div>
+      <div class="spark"></div>
+    </div>
+  </div>
 </Site>
 
 <style>
-  .interests {
+  :global(main:has(.about)) {
     display: grid;
-    place-items: center;
-    min-height: calc(100svh - 10rem);
-    font-size: clamp(1.125rem, 5.5vw, 2.75rem);
-    letter-spacing: .04em;
-    text-align: center;
+    overflow: clip;
+  }
+  .about {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    align-items: center;
+    padding-block: clamp(2.5rem, 6vh, 5rem);
+  }
+  h1 {
+    position: relative;
+    z-index: 1;
+    font-size: min(6.15vw, 5rem);
+    line-height: 1.32;
+    font-weight: 900;
+    letter-spacing: -.045em;
+  }
+  h1 span {
+    font: 400 1em/1 var(--display);
+    letter-spacing: 0;
+  }
+  em {
+    position: relative;
+    font-style: normal;
+  }
+  em::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 61% -.06em 6%;
+    transform: rotate(-2deg);
+    background: var(--acid);
+  }
+  .about .art { position: relative; inset: auto; width: 100%; }
+  .art .record { left: 12%; }
+  .art .spark { background: var(--acid); right: 6%; top: 64%; width: 27%; }
+  @media (max-width: 40rem) {
+    .about {
+      grid-template-columns: 1fr;
+      align-content: center;
+      gap: 2rem;
+      padding-block: 2.5rem;
+    }
+    h1 { font-size: min(11.8vw, 3.65rem); }
+    .about .art { width: min(94%, 22rem); justify-self: center; }
   }
 </style>
