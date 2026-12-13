@@ -1,15 +1,20 @@
 ---
 import Site from "../layouts/Site.astro";
+
+const topics = "抹茶，AI，研究和赛博朋克";
 ---
 
-<Site title="关于" description="关于 Kpect’s Story 个人博客。">
-  <section class="frame reading">
-    <a class="back-link" href="/"><span class="arrow" aria-hidden="true"></span> 首页</a>
-    <h1>关于</h1>
-    <div class="prose">
-      <p>Kpect’s Story 是 Kpect 的个人博客，用来收录技术笔记、项目记录与随笔。</p>
-      <p>本站由 Astro 构建，托管在 GitHub Pages。</p>
-      <a class="action" href="https://github.com/Kpect10086/kpect10086.github.io">查看博客源码 <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
+<Site title="关于" description={topics} minimal>
+  <h1 class="frame interests">{topics}</h1>
 </Site>
+
+<style>
+  .interests {
+    display: grid;
+    place-items: center;
+    min-height: calc(100svh - 10rem);
+    font-size: clamp(1.125rem, 5.5vw, 2.75rem);
+    letter-spacing: .04em;
+    text-align: center;
+  }
+</style>

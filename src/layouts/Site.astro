@@ -1,7 +1,7 @@
 ---
 import "../styles/site.css";
 
-const { title, description, intro = false } = Astro.props;
+const { title, description, intro = false, minimal = false } = Astro.props;
 const name = "Kpect’s Story";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const tabs = [
@@ -75,14 +75,14 @@ const current = tabs.find(({ href }) => href !== "/" && Astro.url.pathname.start
             </a>
           ))}
         </nav>
-        <a class="github" href="https://github.com/Kpect10086">GitHub <span aria-hidden="true">↗</span></a>
+        {!minimal && <a class="github" href="https://github.com/Kpect10086">GitHub <span aria-hidden="true">↗</span></a>}
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="site-footer frame">
+    {!minimal && <footer class="site-footer frame">
       <span lang="en">© {new Date().getFullYear()} {name}</span>
       <a class="footer-profile" href="https://github.com/Kpect10086">GitHub ↗</a>
       <a href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
-    </footer>
+    </footer>}
   </body>
 </html>
