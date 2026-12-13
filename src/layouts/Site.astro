@@ -3,9 +3,13 @@ import "../styles/site.css";
 
 const { title, description, intro = false } = Astro.props;
 const name = "Kpect’s Story";
-const pageTitle = title ? `${title} · ${name}` : name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const pathname = Astro.url.pathname;
+const tabs = [
+  { href: "/", label: "首页" },
+  { href: "/posts/", label: "文章" },
+  { href: "/about/", label: "关于" },
+];
+const current = tabs.find(({ href }) => href !== "/" && Astro.url.pathname.startsWith(href)) ?? tabs[0];
 ---
 
 <!doctype html>
@@ -13,10 +17,11 @@ const pathname = Astro.url.pathname;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
+    <title>{title ? `${title} · ${name}` : name}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preload" href="/fonts/anton.ttf" as="font" type="font/ttf" crossorigin />
     {intro && <script is:inline>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         try {
@@ -33,17 +38,25 @@ const pathname = Astro.url.pathname;
   <body>
     {intro && <div class="intro" lang="en" aria-hidden="true"><span>Welcome to the Divine Realm</span></div>}
     <a class="skip-link" href="#main">跳到正文</a>
-    <header class="site-header frame">
-      <a class="wordmark" href="/" lang="en">{name}</a>
-      <nav aria-label="主导航">
-        <a href="/#posts" aria-current={pathname.startsWith("/posts/") ? "location" : undefined}>文章</a>
-        <a href="/about/" aria-current={pathname === "/about/" ? "page" : undefined}>关于</a>
-      </nav>
+    <header class="site-header">
+      <div class="frame toolbar">
+        <a class="wordmark" href="/" lang="en"><span class="mark" aria-hidden="true">K</span>{name}</a>
+        <nav aria-label="主导航">
+          {tabs.map(tab => (
+            <a href={tab.href} aria-current={tab === current ? (tab.href === Astro.url.pathname ? "page" : "location") : undefined}>
+              {tab === current && <span class="cursor" aria-hidden="true"></span>}
+              {tab.label}
+            </a>
+          ))}
+        </nav>
+        <a class="github" href="https://github.com/Kpect10086">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
-    <main id="main" class="frame"><slot /></main>
+    <main id="main"><slot /></main>
     <footer class="site-footer frame">
-      <span lang="en">{name}</span>
-      <a href="https://github.com/Kpect10086">GitHub <span aria-hidden="true">↗</span></a>
+      <span lang="en">© {new Date().getFullYear()} {name}</span>
+      <a class="footer-profile" href="https://github.com/Kpect10086">GitHub ↗</a>
+      <a href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

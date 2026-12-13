@@ -14,9 +14,9 @@ const date = post.data.date.toISOString().slice(0, 10);
 ---
 
 <Site title={title} description={description}>
-  <article class="reading">
-    <a class="back-link" href="/#posts">← 全部文章</a>
-    <p class="article-meta"><time datetime={date}>{date}</time><span>{category}</span></p>
+  <article class="frame reading">
+    <a class="back-link" href="/posts/"><span class="arrow" aria-hidden="true"></span> 全部文章</a>
+    <p class="article-meta"><time datetime={date}>{date}</time><span class="category">{category}</span></p>
     <h1>{title}</h1>
     <div class="prose"><Content /></div>
   </article>
