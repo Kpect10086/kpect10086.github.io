@@ -6,10 +6,11 @@ const topics = "抹茶，AI，研究和赛博朋克";
 
 <Site title="关于" description={topics}>
   <div class="frame about">
-    <h1>抹茶，<span lang="en">AI</span>，研究<br />和<em>赛博朋克</em></h1>
-    <div class="art" aria-hidden="true">
-      <div class="record"><div class="label"><span>K</span></div></div>
-      <div class="spark"></div>
+    <h1><button data-matcha aria-pressed="false">抹茶</button>，<button data-ai><span lang="en">AI</span></button>，<button data-grid aria-pressed="false">研究</button><br />和<em><button data-cyber>赛博朋克</button></em></h1>
+    <div class="blueprint" hidden aria-hidden="true"></div>
+    <div class="art player">
+      <button class="record" type="button" aria-label="旋转唱片" aria-pressed="false"><span class="label" aria-hidden="true"><span>K</span></span></button>
+      <button class="spark" type="button" aria-label="星星"></button>
     </div>
   </div>
 </Site>
@@ -51,7 +52,7 @@ const topics = "抹茶，AI，研究和赛博朋克";
   }
   .about .art { position: relative; inset: auto; width: 100%; }
   .art .record { left: 12%; }
-  .art .spark { background: var(--acid); right: 6%; top: 64%; width: 27%; }
+  .art .spark { --spark: var(--acid); right: 6%; top: 64%; width: 27%; }
   @media (max-width: 40rem) {
     .about {
       grid-template-columns: 1fr;

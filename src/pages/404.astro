@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+import Site from "../layouts/Site.astro";
+const tracks = (await getCollection("posts")).map(({ id }) => `/posts/${id}/`);
+---
+<Site title="404 · Track not found" description="这首曲子好像被弄丢了。" unlisted>
+  <section class="masthead broken">
+    <div class="frame cover">
+      <div class="cover-copy">
+        <h1 lang="en">Track <em>Not found.</em></h1>
+        <p class="lede">这首曲子好像被弄丢了。</p>
+        <div class="routes">
+          <a class="action" href="/posts/" data-random={JSON.stringify(tracks)}>换一首 <span class="arrow" aria-hidden="true"></span></a>
+          <a href="/">返回首页 ↗</a>
+        </div>
+      </div>
+      <div class="art">
+        <div class="sleeve"></div>
+        <button class="record" type="button" aria-label="拍一拍损坏的唱片">
+          <span class="label"><span>404</span></span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M83 9 65 24 69 25 59 34 65 24 62 24 78 7ZM68 24 78 20 69 25ZM24 94 30 77 27 77 42 66 31 75 34 75 27 96Z"/>
+          </svg>
+        </button>
+        <span class="knock" role="status"></span>
+      </div>
+    </div>
+  </section>
+</Site>
+<script>
+  const random = document.querySelector<HTMLAnchorElement>("[data-random]")!;
+  const tracks: string[] = JSON.parse(random.dataset.random!);
+  const choose = () => { if (tracks.length) random.href = tracks[Math.floor(Math.random() * tracks.length)]; };
+  choose();
+  window.addEventListener("pageshow", choose);
+  let taps = 0;
+  const knock = document.querySelector(".knock")!;
+  document.querySelector(".broken .record")!.addEventListener("click", () => {
+    knock.textContent = ++taps >= 3 ? "别拍了，真的坏了。" : "咔" + "哒".repeat(taps) + "。";
+  });
+</script>

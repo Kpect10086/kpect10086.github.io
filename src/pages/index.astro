@@ -1,5 +1,6 @@
 ---
 import Site from "../layouts/Site.astro";
+import HiddenTrack from "../components/HiddenTrack.astro";
 import Posts from "../components/Posts.astro";
 ---
 
@@ -11,12 +12,19 @@ import Posts from "../components/Posts.astro";
         <p class="lede">技术笔记、项目记录与随笔。</p>
         <a class="action" href="/posts/">阅读文章 <span class="arrow" aria-hidden="true"></span></a>
       </div>
-      <div class="art" aria-hidden="true">
-        <div class="sleeve"></div>
-        <div class="record">
-          <div class="label"><span>K</span></div>
+      <div class="art player">
+        <div class="sleeve" aria-hidden="true">
+          <span class="pressing">KPT–001<br/>33⅓ RPM</span>
         </div>
-        <div class="spark"></div>
+        <span class="edition" hidden></span>
+        <button class="record" type="button" aria-label="旋转唱片" aria-pressed="false">
+          <span class="label" aria-hidden="true"><span>K</span></span>
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <path fill="none" id="groove" d="M 81 150 A 69 69 0 0 1 219 150"/>
+            <text><textPath href="#groove" startOffset="50%">KPECT • 2026.12.11</textPath></text>
+          </svg>
+        </button>
+        <button class="spark" type="button" aria-label="星星"></button>
       </div>
     </div>
   </section>
@@ -26,5 +34,6 @@ import Posts from "../components/Posts.astro";
       <a class="more" href="/posts/">全部文章 <span class="arrow" aria-hidden="true"></span></a>
     </div>
     <Posts limit={3} />
+    <HiddenTrack />
   </section>
 </Site>

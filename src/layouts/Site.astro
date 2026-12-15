@@ -1,7 +1,8 @@
 ---
 import "../styles/site.css";
+import "../styles/extras.css";
 
-const { title, description, intro = false } = Astro.props;
+const { title, description, intro = false, unlisted = false } = Astro.props;
 const name = "Kpect’s Story";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const tabs = [
@@ -17,12 +18,18 @@ const current = tabs.find(({ href }) => href !== "/" && Astro.url.pathname.start
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
     <title>{title ? `${title} · ${name}` : name}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {unlisted ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="preload" href="/fonts/anton.ttf" as="font" type="font/ttf" crossorigin />
     <script is:inline>
+      try {
+        for (const flag of ["side-b", "matcha"]) {
+          document.documentElement.classList.toggle(flag, localStorage.getItem("kpect-" + flag) === "1");
+        }
+      } catch {}
       // pagereveal runs before painting, including when restoring a cached page.
       window.addEventListener("pagereveal", () => {
         const activation = window.navigation?.activation;
@@ -79,10 +86,46 @@ const current = tabs.find(({ href }) => href !== "/" && Astro.url.pathname.start
       </div>
     </header>
     <main id="main"><slot /></main>
+    <div class="encore" role="status" lang="en" hidden></div>
+    <div class="message" role="status" hidden>
+      <b></b><span></span>
+      <button type="button" aria-label="关闭提示">×</button>
+    </div>
+    <dialog class="shortcuts" aria-labelledby="help-title">
+      <form class="dismiss" method="dialog"><button aria-label="关闭">×</button></form>
+      <h2 id="help-title">快捷键</h2>
+      <dl>
+        <dt>←　→</dt><dd>在唱片视图切换文章</dd>
+        <dt>D</dt><dd>切换明暗</dd>
+        <dt>/</dt><dd><button type="button" data-input aria-haspopup="dialog">输入代号</button></dd>
+        <dt>?</dt><dd>查看快捷键</dd>
+        <dt>Esc</dt><dd>收起提示或退出特效</dd>
+      </dl>
+      <button type="button" data-replay>重播开场 <span aria-hidden="true">↻</span></button>
+    </dialog>
+    <dialog class="shortcuts receiver" aria-labelledby="receiver-title">
+      <form class="dismiss" method="dialog"><button aria-label="关闭">×</button></form>
+      <h2 id="receiver-title" lang="en">KPT <span>／</span> INPUT</h2>
+      <form class="secret-form" method="dialog">
+        <div>
+          <input id="secret-word" type="text" autocomplete="off" autocapitalize="none" autofocus
+            spellcheck="false" maxlength="32" enterkeyhint="go" placeholder="输入代号" aria-label="输入代号" aria-describedby="secret-hint" />
+          <button type="submit" aria-label="确认"><span class="arrow" aria-hidden="true"></span></button>
+        </div>
+        <p id="secret-hint" role="alert" hidden>没有找到这张唱片。</p>
+      </form>
+    </dialog>
     <footer class="site-footer frame">
       <span lang="en">© {new Date().getFullYear()} {name}</span>
       <a class="footer-profile" href="https://github.com/Kpect10086">GitHub ↗</a>
+      <div class="utilities" hidden>
+        <button type="button" data-theme aria-label="深色模式" aria-pressed="false">◐ <span>深色</span></button>
+        <button type="button" data-help aria-haspopup="dialog" aria-label="快捷键">?</button>
+      </div>
       <a href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
     </footer>
+    <script>
+      import "../scripts/extras";
+    </script>
   </body>
 </html>

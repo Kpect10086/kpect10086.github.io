@@ -1,12 +1,81 @@
 ---
+import { getCollection } from "astro:content";
 import Site from "../../layouts/Site.astro";
+import HiddenTrack from "../../components/HiddenTrack.astro";
 import Posts from "../../components/Posts.astro";
+import "../../styles/turntable.css";
+
+const tracks = (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const words = new Intl.Segmenter("zh", { granularity: "word" });
+const number = (n: number) => String(n).padStart(2, "0");
 ---
 
 <Site title="全部文章" description="按时间浏览 Kpect’s Story 的全部文章。">
-  <section class="frame archive">
-    <a class="back-link" href="/"><span class="arrow" aria-hidden="true"></span> 首页</a>
-    <div class="section-head"><h1>全部文章</h1></div>
-    <Posts />
+  <section class="archive frame" aria-label="文章归档">
+    <div class="section-head">
+      <h1>全部文章</h1>
+      <button type="button" class="switch-view" hidden>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M1 4h3m3 0h12M1 10h3m3 0h12M1 16h3m3 0h12"/>
+          <g><circle cx="10" cy="10" r="9"/><circle cx="10" cy="10" r="3"/></g>
+        </svg>
+        <span>列表视图</span>
+      </button>
+    </div>
+    <div class="turntable" role="region" aria-label="唱片选文" hidden>
+      <div class="stage">
+        <div class="platter">
+          <div class="sleeve" aria-hidden="true"><i></i></div>
+          <div class="orbit" aria-hidden="true"></div>
+          <button type="button" class="record" aria-label="转动唱片，切换到下一篇">
+            <span class="label" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs>
+                  <path id="stamp" d="M 24,100 A 76,76 0 1,1 176,100 A 76,76 0 1,1 24,100"/>
+                </defs>
+                <text><textPath href="#stamp" startOffset="25%">KPECT RECORDS</textPath></text>
+                <text><textPath href="#stamp" startOffset="75%">STEREO • 33⅓ RPM</textPath></text>
+                <circle cx="24" cy="100" r="4"/><circle cx="176" cy="100" r="4"/>
+              </svg>
+              <span>K</span>
+            </span>
+          </button>
+          <button class="spark" type="button" aria-label="星星"></button>
+        </div>
+        <div class="tracks">
+          {tracks.map(({ id, data }, i) => {
+            const date = data.date.toISOString().slice(0, 10);
+            return (
+              <a class="track" href={`/posts/${id}/`} data-slot={i} hidden={i > 1}>
+                <div class="ticket">
+                  <div class="track-meta">
+                    <b>TRACK {number(i + 1)}</b>
+                    <time datetime={date}>{date.replaceAll("-", ".")}</time>
+                    <span>{data.category}</span>
+                  </div>
+                  <h2>{Array.from(words.segment(data.title), ({ segment }) =>
+                    /^[\p{Script=Han}]{2,5}$/u.test(segment) ? <span>{segment}</span> : segment
+                  )}</h2>
+                  <p>{data.description}</p>
+                  <span class="go" aria-hidden="true"><span class="arrow"></span></span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+      <div class="transport">
+        <button type="button" class="prev" aria-label="上一篇"><span class="arrow"></span></button>
+        <div class="counter" aria-hidden="true"><strong>01</strong> / {number(tracks.length)}</div>
+        <button type="button" class="next" aria-label="下一篇"><span class="arrow"></span></button>
+        <span class="announcement" aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+    <div class="archive-list"><Posts posts={tracks} /></div>
+    <HiddenTrack />
   </section>
 </Site>
+
+<script>
+  import "../../scripts/turntable";
+</script>
