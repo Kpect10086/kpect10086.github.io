@@ -293,6 +293,12 @@ time { font: 1rem/1.4 "Cascadia Mono", Consolas, monospace; color: var(--quiet);
 .prose :is(h2,h3) { margin-top: 1.5em; line-height: 1.35; }
 .prose pre { overflow: auto; padding: 1rem; border-radius: .3rem; }
 .prose img { display: block; max-width: 100%; height: auto; }
+.prose blockquote { padding: .75em 1em; border-left: .25em solid var(--acid); background: #edede9; }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .94em; line-height: 1.65; }
+.prose :is(th, td) { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: .65em clamp(.5em, 2vw, 1em); }
+.prose th { background: var(--ink); color: var(--paper); }
+.prose tbody tr:nth-child(even) { background: #edede9; }
 .site-footer { justify-content: space-between; border-top: 1px solid var(--line); padding: 1.45rem 0; color: var(--quiet); font-size: .85rem; }
 
 @media (max-width: 50rem) {
