@@ -13,7 +13,7 @@ category: AI
 
 <audio controls preload="metadata" aria-label="日语合成语音示例，小猫跟着后退一步" style="display:block;width:100%;max-width:100%;margin:0.5rem 0 0.75rem" src="/media/softvoice-stream/kitten.ja.mp3"></audio>
 
-[单独打开 MP3](/media/softvoice-stream/kitten.ja.mp3) · [日语台词与分句参数](https://github.com/Kpect10086/softvoice-stream/blob/v0.1.0-rc.1/examples/kitten.ja.json)
+[单独打开 MP3](/media/softvoice-stream/kitten.ja.mp3) · [日语台词与分句参数](https://github.com/Kpect10086/softvoice-stream/blob/v0.1.0-rc.1/examples/kitten.ja.json) · [轻语流扩展（npm）](https://www.npmjs.com/package/cortico-world-softvoice-stream)
 
 > 那只小猫跟着我走。我停下，它也停下。我试着往后退了一步，结果它也往后退了一步。呵呵，很可爱吧？
 
@@ -78,5 +78,7 @@ category: AI
 越过固定振幅阈值的声音可能是呼吸音，轻辅音也可能先于越阈时刻出现。本文没有通过声卡回录或人工听辨标定首个音素。缓冲估计没有涵盖音频设备调度、播放器二次缓冲、跨网传输和其他应用争用 GPU 的全部情况。零次模拟欠载也不能排除模型生成的异常停顿。进一步验证需要多机重复、音素起点标注、实际回放录音和随机化盲听。
 
 ## 数据与复现
+
+**应用实现。** [轻语流 · SoftVoice Stream 0.1.0](https://www.npmjs.com/package/cortico-world-softvoice-stream/v/0.1.0) 将本文的加速配置封装为 Cortico World API 6 扩展，使用 Vulkan 推理。在 Windows x64 上，先解压[轻核语音 0.5.8 运行包](https://github.com/scarlet20252025-cloud/coopanion-soft-voice/releases/tag/v0.5.8)，再在扩展市场手动安装 `cortico-world-softvoice-stream`，设置包含 `portable-manifest.json` 的运行目录。启用后模型常驻，默认朗读桌宠成功发出的 `pet_say` 台词。本文的计时范围未包含桌宠读取台词与音频设备的延迟。详见[安装说明](https://github.com/Kpect10086/softvoice-stream#cortico)及[该版本的 npm 源码包](https://registry.npmjs.org/cortico-world-softvoice-stream/-/cortico-world-softvoice-stream-0.1.0.tgz)。
 
 实验代码及数据归档于 [SoftVoice Stream v0.1.0-rc.1](https://github.com/Kpect10086/softvoice-stream/tree/v0.1.0-rc.1)，对应[提交 8f97665](https://github.com/Kpect10086/softvoice-stream/commit/8f97665ef8cf5443cff32e515ada16c290c6b03c)。[配对记录](https://github.com/Kpect10086/softvoice-stream/blob/v0.1.0-rc.1/results/rtx4060-paired.json)和[单实例记录](https://github.com/Kpect10086/softvoice-stream/blob/v0.1.0-rc.1/results/rtx4060-single.json)包含逐请求时序和各次读取的样本数。下载代码后，可用 Python 3.10 及以上版本运行 `python tools/report.py` 复算统计量，无须显卡或模型。重新执行推理实验的步骤见[方法说明](https://github.com/Kpect10086/softvoice-stream/blob/v0.1.0-rc.1/results/README.md)。
