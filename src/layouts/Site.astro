@@ -9,6 +9,7 @@ const tabs = [
   { href: "/", label: "首页" },
   { href: "/posts/", label: "文章" },
   { href: "/about/", label: "关于" },
+  { href: "/support/", label: "赞助" },
 ];
 const current = tabs.find(({ href }) => href !== "/" && Astro.url.pathname.startsWith(href)) ?? tabs[0];
 ---

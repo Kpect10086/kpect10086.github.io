@@ -450,3 +450,9 @@ time { font: 1rem/1.4 "Cascadia Mono", Consolas, monospace; color: var(--quiet);
     100% { opacity: 0; visibility: hidden; }
   }
 }
+
+/* Four navigation entries remain readable on small phones. */
+@media (max-width: 30rem) {
+  .site-header .toolbar nav { flex-basis: 100%; justify-content: space-between; padding-bottom: .4rem; }
+  .site-header .toolbar nav a { white-space: nowrap; }
+}

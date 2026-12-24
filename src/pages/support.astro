@@ -1,0 +1,70 @@
+---
+import Site from "../layouts/Site.astro";
+---
+
+<Site title="赞助" description="支持 Kpect 的博客与创作。">
+  <section class="frame support" aria-labelledby="support-title">
+    <div class="support-copy">
+      <p class="eyebrow" lang="en">SUPPORT / KPECT’S STORY</p>
+      <h1 id="support-title">赞助<em>我的创作</em></h1>
+      <p class="support-note">如果你喜欢这里的文章或项目，欢迎通过微信赞赏支持我。<br />感谢每一份鼓励！</p>
+      <p class="support-small">赞助完全自愿，不影响阅读。</p>
+    </div>
+    <figure class="support-card">
+      <a href="/media/wechat-sponsor.png" aria-label="打开微信赞赏码原图">
+        <img src="/media/wechat-sponsor.png" alt="榆木脑袋的微信赞赏码" width="1037" height="1037" />
+      </a>
+      <figcaption>微信扫一扫 · 点击图片查看原图</figcaption>
+    </figure>
+  </section>
+</Site>
+
+<style>
+  .support {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    padding-block: clamp(3rem, 8vh, 7rem);
+  }
+  .eyebrow {
+    font: 1rem/1.2 var(--display);
+    letter-spacing: .12em;
+    color: var(--quiet);
+    margin-bottom: 1.3rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 5.5vw, 4.7rem);
+    line-height: 1.22;
+    font-weight: 900;
+    letter-spacing: -.055em;
+  }
+  h1 em {
+    display: block;
+    width: fit-content;
+    font-style: normal;
+    background: linear-gradient(transparent 58%, var(--acid) 58%, var(--acid) 93%, transparent 93%);
+    padding-right: .1em;
+  }
+  :global(:root.side-b) h1 em, :global(:root.neon) h1 em {
+    background: linear-gradient(transparent 58%, #58661b 58%, #58661b 93%, transparent 93%);
+  }
+  .support-note { margin-top: 1.6rem; font-size: 1.05rem; line-height: 1.9; }
+  .support-small { margin-top: 1rem; color: var(--quiet); font-size: .86rem; }
+  .support-card {
+    width: min(100%, 28rem);
+    margin: 0 auto;
+    padding: clamp(.6rem, 1vw, 1rem);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: .35rem .35rem 0 var(--ink);
+  }
+  .support-card a { display: block; line-height: 0; }
+  .support-card img { display: block; width: 100%; height: auto; background: white; }
+  figcaption { padding: .7rem .1rem .1rem; font-size: .8rem; color: var(--quiet); text-align: center; }
+  @media (max-width: 39rem) {
+    .support { grid-template-columns: 1fr; gap: 2rem; padding-block: 2.5rem 3rem; }
+    .support-note { font-size: .96rem; }
+    .support-card { width: min(100%, 23rem); }
+  }
+</style>
